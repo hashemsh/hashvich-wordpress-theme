@@ -605,11 +605,35 @@ add_action(
 );
 
 /**
- * عدم اجباری بودن آدرس در صورت انتخاب تحویل حضوری
+ * غیرفعال‌سازی اعتبارسنجی فیلدهای کشور، استان و فیلدهای اضافی ووکامرس
+ * که در فرم سفارشی هاشویچ نمایش داده نمی‌شوند
  */
 add_filter(
 	'woocommerce_checkout_fields',
 	function ( $fields ) {
+		// کشور: مخفی و ثابت روی ایران
+		if ( isset( $fields['billing']['billing_country'] ) ) {
+			$fields['billing']['billing_country']['required'] = false;
+			$fields['billing']['billing_country']['type']     = 'hidden';
+			$fields['billing']['billing_country']['default']  = 'IR';
+		}
+
+		// استان: غیراجباری و مخفی
+		if ( isset( $fields['billing']['billing_state'] ) ) {
+			$fields['billing']['billing_state']['required'] = false;
+			$fields['billing']['billing_state']['type']     = 'hidden';
+			$fields['billing']['billing_state']['default']  = '';
+		}
+
+		// آدرس ۲ و شرکت: غیراجباری
+		if ( isset( $fields['billing']['billing_address_2'] ) ) {
+			$fields['billing']['billing_address_2']['required'] = false;
+		}
+		if ( isset( $fields['billing']['billing_company'] ) ) {
+			$fields['billing']['billing_company']['required'] = false;
+		}
+
+		// در حالت تحویل حضوری، آدرس و شهر هم غیراجباری
 		if ( isset( $_POST['hv_delivery_type'] ) && 'pickup' === $_POST['hv_delivery_type'] ) {
 			if ( isset( $fields['billing']['billing_address_1'] ) ) {
 				$fields['billing']['billing_address_1']['required'] = false;
@@ -621,8 +645,34 @@ add_filter(
 				$fields['billing']['billing_postcode']['required'] = false;
 			}
 		}
+
 		return $fields;
 	}
+);
+
+/**
+ * تنظیم پیش‌فرض کشور به ایران برای تمامی سفارش‌ها
+ */
+add_filter(
+	'default_checkout_billing_country',
+	function () {
+		return 'IR';
+	}
+);
+
+/**
+ * حذف اعتبارسنجی پستال کد ایران که باعث خطا می‌شود
+ */
+add_filter(
+	'woocommerce_validate_postcode',
+	function ( $valid, $postcode, $country ) {
+		if ( 'IR' === $country ) {
+			return true;
+		}
+		return $valid;
+	},
+	10,
+	3
 );
 
 // حذف فرم پیش‌فرض بنر کوپن در بالای صفحه تسویه‌حساب (چون درون سایدبار تعبیه شده است)

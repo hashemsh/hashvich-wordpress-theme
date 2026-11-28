@@ -62,6 +62,10 @@ endif;
 		<?php wp_nonce_field( 'woocommerce-process_checkout', 'woocommerce-process-checkout-nonce' ); ?>
 		<input type="hidden" name="woocommerce_checkout_update_totals" value="1" />
 
+		<!-- فیلدهای مخفی اجباری ووکامرس — کشور ایران به صورت ثابت -->
+		<input type="hidden" name="billing_country" value="IR" />
+		<input type="hidden" name="billing_state" value="" />
+
 		<?php do_action( 'woocommerce_after_checkout_form', WC()->checkout() ); ?>
 	</form>
 </main>
