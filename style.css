@@ -383,3 +383,29 @@ form.register {
 	box-shadow: none !important;
 }
 
+/*
+Additional fix to completely hide native <select> arrows in Chrome RTL.
+This adds a wrapper to clip the native arrow and ensures custom chevron remains on the left.
+*/
+.select-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+.select-wrapper select {
+    color: transparent; /* hide native text and arrow */
+    direction: rtl; /* keep RTL layout */
+    text-align: right;
+}
+.select-wrapper select option {
+    color: initial;
+}
+/* Ensure any remaining native UI parts are hidden */
+select::-webkit-inner-spin-button,
+select::-webkit-outer-spin-button,
+select::-webkit-search-cancel-button,
+select::-webkit-search-decoration,
+select::-webkit-search-results-button,
+select::-webkit-search-results-decoration,
+select::-webkit-calendar-picker-indicator {
+    display: none !important;
+}
