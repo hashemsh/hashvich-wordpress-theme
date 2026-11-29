@@ -633,17 +633,16 @@ add_filter(
 			$fields['billing']['billing_company']['required'] = false;
 		}
 
-		// در حالت تحویل حضوری، آدرس و شهر هم غیراجباری
-		if ( isset( $_POST['hv_delivery_type'] ) && 'pickup' === $_POST['hv_delivery_type'] ) {
-			if ( isset( $fields['billing']['billing_address_1'] ) ) {
-				$fields['billing']['billing_address_1']['required'] = false;
-			}
-			if ( isset( $fields['billing']['billing_city'] ) ) {
-				$fields['billing']['billing_city']['required'] = false;
-			}
-			if ( isset( $fields['billing']['billing_postcode'] ) ) {
-				$fields['billing']['billing_postcode']['required'] = false;
-			}
+		// آدرس، شهر و کد پستی: validation توسط JS انجام می‌شود،
+		// اینجا required سرور رو غیرفعال می‌کنیم تا WooCommerce اشتباه خطا ندهد
+		if ( isset( $fields['billing']['billing_address_1'] ) ) {
+			$fields['billing']['billing_address_1']['required'] = false;
+		}
+		if ( isset( $fields['billing']['billing_city'] ) ) {
+			$fields['billing']['billing_city']['required'] = false;
+		}
+		if ( isset( $fields['billing']['billing_postcode'] ) ) {
+			$fields['billing']['billing_postcode']['required'] = false;
 		}
 
 		return $fields;
@@ -673,6 +672,22 @@ add_filter(
 	},
 	10,
 	3
+);
+
+/**
+ * اعتبارسنجی سفارشی سرور — آدرس الزامی فقط در حالت ارسال با پیک
+ */
+add_action(
+	'woocommerce_checkout_process',
+	function () {
+		$delivery_type = isset( $_POST['hv_delivery_type'] ) ? sanitize_text_field( wp_unslash( $_POST['hv_delivery_type'] ) ) : 'delivery';
+		if ( 'delivery' === $delivery_type ) {
+			$address = isset( $_POST['billing_address_1'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_address_1'] ) ) : '';
+			if ( strlen( trim( $address ) ) < 5 ) {
+				wc_add_notice( __( 'لطفاً نشانی کامل شامل خیابان، کوچه و پلاک را وارد کنید.', 'hashvich' ), 'error' );
+			}
+		}
+	}
 );
 
 // حذف فرم پیش‌فرض بنر کوپن در بالای صفحه تسویه‌حساب (چون درون سایدبار تعبیه شده است)
