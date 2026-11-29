@@ -66,6 +66,12 @@ $categories = array(
 	),
 );
 
+$cat_title    = hashvich_get_option( 'categories_title', 'دسته‌به‌دسته، طعم‌های خوشمزه را کشف کنید' );
+$cat_subtitle = hashvich_get_option( 'categories_subtitle', 'هفت آشپزخانه زیر یک سقف. هر چه هوس کرده‌اید انتخاب کنید؛ داغ به درتان می‌رسانیم.' );
+$cat_btn_text = hashvich_get_option( 'categories_btn_text', 'دیدن همه دسته‌ها' );
+$cat_btn_url  = hashvich_get_option( 'categories_btn_url', home_url( '/menu/' ) );
+$cat_count    = (int) hashvich_get_option( 'categories_count', 6 );
+
 // همگام‌سازی با دسته‌بندی‌های واقعی ووکامرس در صورت وجود
 if ( taxonomy_exists( 'product_cat' ) ) {
 	$default_cat = (int) get_option( 'default_product_cat' );
@@ -74,7 +80,7 @@ if ( taxonomy_exists( 'product_cat' ) ) {
 			'taxonomy'   => 'product_cat',
 			'hide_empty' => true,
 			'exclude'    => array( $default_cat ),
-			'number'     => 6,
+			'number'     => $cat_count,
 		)
 	);
 
@@ -104,11 +110,11 @@ if ( taxonomy_exists( 'product_cat' ) ) {
 	<div class="container-page py-16 md:py-20">
 		<div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
 			<h2 class="text-[clamp(1.35rem,1.05rem+0.85vw,1.85rem)] leading-normal font-bold">
-				<span id="cats"><?php esc_html_e( 'دسته‌به‌دسته، طعم‌های خوشمزه را کشف کنید', 'hashvich' ); ?></span>
+				<span id="cats"><?php echo esc_html( $cat_title ); ?></span>
 			</h2>
 			<div class="flex max-w-[440px] flex-col">
 				<p class="text-[15px] leading-relaxed text-muted">
-					<?php esc_html_e( 'هفت آشپزخانه زیر یک سقف. هر چه هوس کرده‌اید انتخاب کنید؛ داغ به درتان می‌رسانیم.', 'hashvich' ); ?>
+					<?php echo esc_html( $cat_subtitle ); ?>
 				</p>
 			</div>
 		</div>
@@ -140,8 +146,8 @@ if ( taxonomy_exists( 'product_cat' ) ) {
 			</ul>
 
 			<div class="mt-6 flex justify-end lg:absolute lg:right-0 lg:bottom-0 lg:mt-0">
-				<a class="round relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] prs:translate-y-px prs:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 bg-leaf text-white hov:bg-leaf-2 prs:bg-forest-2 h-10 px-4 text-[14px]" href="<?php echo esc_url( $menu_url ); ?>" data-discover="true">
-					<span><?php esc_html_e( 'دیدن همه دسته‌ها', 'hashvich' ); ?></span>
+				<a class="round relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] prs:translate-y-px prs:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 bg-leaf text-white hov:bg-leaf-2 prs:bg-forest-2 h-10 px-4 text-[14px]" href="<?php echo esc_url( $cat_btn_url ); ?>" data-discover="true">
+					<span><?php echo esc_html( $cat_btn_text ); ?></span>
 				</a>
 			</div>
 		</div>

@@ -7,26 +7,38 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// دریافت محصولات ویژه یا پرطرفدار از ووکامرس در صورت فعال بودن
+// دریافت محصولات ویژه یا پرطرفدار از ووکامرس بر اساس تنظیمات قالب
 $wc_active = function_exists( 'wc_get_products' );
 $products  = array();
+$source    = hashvich_get_option( 'picks_source', 'featured' );
+$count     = (int) hashvich_get_option( 'picks_count', 6 );
+$title     = hashvich_get_option( 'picks_title', 'انتخاب‌های ویژه ما' );
+$subtitle  = hashvich_get_option( 'picks_subtitle', 'دیدن منوی کامل' );
+$sub_url   = hashvich_get_option( 'picks_subtitle_url', home_url( '/menu/' ) );
 
 if ( $wc_active ) {
-	// ۱. تلاش برای خواندن محصولات ویژه (Featured)
-	$products = wc_get_products(
-		array(
-			'status'   => 'publish',
-			'limit'    => 6,
-			'featured' => true,
-		)
+	$args = array(
+		'status' => 'publish',
+		'limit'  => $count,
 	);
+	if ( 'featured' === $source ) {
+		$args['featured'] = true;
+	} elseif ( 'sale' === $source && function_exists( 'wc_get_product_ids_on_sale' ) ) {
+		$sale_ids = wc_get_product_ids_on_sale();
+		$args['include'] = ! empty( $sale_ids ) ? $sale_ids : array( 0 );
+	} else {
+		$args['orderby'] = 'date';
+		$args['order']   = 'DESC';
+	}
 
-	// ۲. اگر محصول ویژه نبود، ۶ محصول منتشرشده اخیر را بگیر
+	$products = wc_get_products( $args );
+
+	// اگر محصولی یافت نشد، فال‌بک به آخرین محصولات
 	if ( empty( $products ) ) {
 		$products = wc_get_products(
 			array(
 				'status'  => 'publish',
-				'limit'   => 6,
+				'limit'   => $count,
 				'orderby' => 'date',
 				'order'   => 'DESC',
 			)
@@ -35,16 +47,15 @@ if ( $wc_active ) {
 }
 
 $img_dir_uri = get_template_directory_uri() . '/assets/images/';
-$menu_url    = home_url( '/menu/' );
 ?>
 
 <section class="container-page pt-24 md:pt-28" aria-labelledby="picks">
 	<div class="flex flex-col gap-3 items-center text-center">
 		<h2 class="text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] leading-normal font-bold">
-			<span id="picks"><?php esc_html_e( 'انتخاب‌های ویژه ما', 'hashvich' ); ?></span>
+			<span id="picks"><?php echo esc_html( $title ); ?></span>
 		</h2>
-		<a class="inline-flex min-h-10 items-center gap-1.5 text-[15px] font-medium text-leaf hover:underline" href="<?php echo esc_url( $menu_url ); ?>" data-discover="true">
-			<?php esc_html_e( 'دیدن منوی کامل', 'hashvich' ); ?>
+		<a class="inline-flex min-h-10 items-center gap-1.5 text-[15px] font-medium text-leaf hover:underline" href="<?php echo esc_url( $sub_url ); ?>" data-discover="true">
+			<?php echo esc_html( $subtitle ); ?>
 			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 rotate-180" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 		</a>
 	</div>

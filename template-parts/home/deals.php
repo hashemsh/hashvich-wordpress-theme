@@ -7,17 +7,20 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$img_dir_uri = get_template_directory_uri() . '/assets/images/';
-$menu_url    = home_url( '/menu/' );
+$img_dir_uri   = get_template_directory_uri() . '/assets/images/';
+$menu_url      = home_url( '/menu/' );
+$deals_title   = hashvich_get_option( 'deals_title', 'پیشنهادهای لحظه‌ای: به‌زودی تمام می‌شود!' );
+$deals_sub     = hashvich_get_option( 'deals_subtitle', 'تخفیف‌های ویژه روزانه با تعداد محدود و زمان رو به پایان' );
+$timer_enabled = hashvich_get_option( 'deals_timer_enabled', true );
 ?>
 
 <section class="container-page pt-20 md:pt-24" aria-labelledby="deals">
 	<div class="flex flex-col gap-3 items-center text-center">
 		<h2 class="text-[clamp(1.4rem,1.1rem+0.9vw,1.9rem)] leading-normal font-bold">
-			<span id="deals"><?php esc_html_e( 'پیشنهادهای لحظه‌ای: به‌زودی تمام می‌شود!', 'hashvich' ); ?></span>
+			<span id="deals"><?php echo esc_html( $deals_title ); ?></span>
 		</h2>
 		<p class="text-[14px] text-muted">
-			<?php esc_html_e( 'تخفیف‌های ویژه روزانه با تعداد محدود و زمان رو به پایان', 'hashvich' ); ?>
+			<?php echo esc_html( $deals_sub ); ?>
 		</p>
 	</div>
 

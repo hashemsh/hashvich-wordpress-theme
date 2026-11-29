@@ -6,6 +6,35 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$badge       = hashvich_get_option( 'process_badge', 'سفارش آسان و سریع' );
+$title       = hashvich_get_option( 'process_title', 'غذای داغ در سه قدم ساده' );
+$description = hashvich_get_option( 'process_description', 'بدون پیچیدگی و بدون نیاز به ثبت‌نام اجباری، تنها در چند دقیقه سفارش دهید و داغ تحویل بگیرید.' );
+
+$s1_title = hashvich_get_option( 'step_1_title', 'غذای دلخواه را انتخاب کنید' );
+$s1_desc  = hashvich_get_option( 'step_1_desc', 'منوی متنوع برگرها، پیتزاهای تنوری، سوخاری و سالادها را بررسی کرده و مخلفات را سفارشی‌سازی کنید.' );
+
+$s2_title = hashvich_get_option( 'step_2_title', 'نشانی و زمان تحویل را وارد کنید' );
+$s2_desc  = hashvich_get_option( 'step_2_desc', 'ارسال سریع با پیک موتوری ویژه حرارتی یا تحویل حضوری در نزدیک‌ترین شعبه را مشخص نمایید.' );
+
+$s3_title = hashvich_get_option( 'step_3_title', 'داغ و تازه نوش جان کنید' );
+$s3_desc  = hashvich_get_option( 'step_3_desc', 'سفارش در باکس‌های حرارتی پلمب‌شده نگه‌داری شده و حداکثر در ۲۸ دقیقه کاملاً گرم به دستتان می‌رسد.' );
+
+$st1_l = hashvich_get_option( 'stat_1_label', 'میانگین زمان ارسال' );
+$st1_v = hashvich_get_option( 'stat_1_value', '۲۸' );
+$st1_u = hashvich_get_option( 'stat_1_unit', 'دقیقه' );
+
+$st2_l = hashvich_get_option( 'stat_2_label', 'رضایت خریداران' );
+$st2_v = hashvich_get_option( 'stat_2_value', '۴.۸' );
+$st2_u = hashvich_get_option( 'stat_2_unit', '★' );
+
+$st3_l = hashvich_get_option( 'stat_3_label', 'سفارش در هفته' );
+$st3_v = hashvich_get_option( 'stat_3_value', '+۱٬۵۰۰' );
+$st3_u = hashvich_get_option( 'stat_3_unit', '' );
+
+$st4_l = hashvich_get_option( 'stat_4_label', 'شعب فعال تهران' );
+$st4_v = hashvich_get_option( 'stat_4_value', '۷' );
+$st4_u = hashvich_get_option( 'stat_4_unit', 'شعبه' );
 ?>
 
 <section class="container-page pt-20 md:pt-28" aria-labelledby="how">
@@ -13,13 +42,13 @@ defined( 'ABSPATH' ) || exit;
 		<!-- سرتیتر بخش فرآیند -->
 		<div class="mx-auto max-w-2xl text-center mb-10 md:mb-14">
 			<span class="inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3.5 py-1 text-[13px] font-bold text-forest">
-				<?php esc_html_e( 'سفارش آسان و سریع', 'hashvich' ); ?>
+				<?php echo esc_html( $badge ); ?>
 			</span>
 			<h2 class="mt-3 text-[clamp(1.8rem,1.3rem+1.4vw,2.5rem)] font-bold text-ink leading-tight">
-				<span id="how"><?php esc_html_e( 'غذای داغ در سه قدم ساده', 'hashvich' ); ?></span>
+				<span id="how"><?php echo esc_html( $title ); ?></span>
 			</h2>
 			<p class="mt-2 text-[15px] leading-relaxed text-muted">
-				<?php esc_html_e( 'بدون پیچیدگی و بدون نیاز به ثبت‌نام اجباری، تنها در چند دقیقه سفارش دهید و داغ تحویل بگیرید.', 'hashvich' ); ?>
+				<?php echo esc_html( $description ); ?>
 			</p>
 		</div>
 
@@ -34,8 +63,8 @@ defined( 'ABSPATH' ) || exit;
 						</div>
 						<span class="hv-process-step-badge">۱</span>
 					</div>
-					<h3 class="text-[18px] font-bold text-ink"><?php esc_html_e( 'غذای دلخواه را انتخاب کنید', 'hashvich' ); ?></h3>
-					<p class="mt-2 text-[14px] leading-relaxed text-muted"><?php esc_html_e( 'منوی متنوع برگرها، پیتزاهای تنوری، سوخاری و سالادها را بررسی کرده و مخلفات را سفارشی‌سازی کنید.', 'hashvich' ); ?></p>
+					<h3 class="text-[18px] font-bold text-ink"><?php echo esc_html( $s1_title ); ?></h3>
+					<p class="mt-2 text-[14px] leading-relaxed text-muted"><?php echo esc_html( $s1_desc ); ?></p>
 				</div>
 			</li>
 
@@ -48,8 +77,8 @@ defined( 'ABSPATH' ) || exit;
 						</div>
 						<span class="hv-process-step-badge">۲</span>
 					</div>
-					<h3 class="text-[18px] font-bold text-ink"><?php esc_html_e( 'نشانی و زمان تحویل را وارد کنید', 'hashvich' ); ?></h3>
-					<p class="mt-2 text-[14px] leading-relaxed text-muted"><?php esc_html_e( 'ارسال سریع با پیک موتوری ویژه حرارتی یا تحویل حضوری در نزدیک‌ترین شعبه را مشخص نمایید.', 'hashvich' ); ?></p>
+					<h3 class="text-[18px] font-bold text-ink"><?php echo esc_html( $s2_title ); ?></h3>
+					<p class="mt-2 text-[14px] leading-relaxed text-muted"><?php echo esc_html( $s2_desc ); ?></p>
 				</div>
 			</li>
 
@@ -62,8 +91,8 @@ defined( 'ABSPATH' ) || exit;
 						</div>
 						<span class="hv-process-step-badge">۳</span>
 					</div>
-					<h3 class="text-[18px] font-bold text-ink"><?php esc_html_e( 'داغ و تازه نوش جان کنید', 'hashvich' ); ?></h3>
-					<p class="mt-2 text-[14px] leading-relaxed text-muted"><?php esc_html_e( 'سفارش در باکس‌های حرارتی پلمب‌شده نگه‌داری شده و حداکثر در ۲۸ دقیقه کاملاً گرم به دستتان می‌رسد.', 'hashvich' ); ?></p>
+					<h3 class="text-[18px] font-bold text-ink"><?php echo esc_html( $s3_title ); ?></h3>
+					<p class="mt-2 text-[14px] leading-relaxed text-muted"><?php echo esc_html( $s3_desc ); ?></p>
 				</div>
 			</li>
 		</ol>
@@ -72,30 +101,39 @@ defined( 'ABSPATH' ) || exit;
 		<div class="mt-10 md:mt-12 rounded-[var(--radius-lg)] bg-white/70 border border-line/40 p-5 md:p-6 backdrop-blur-sm">
 			<dl class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-line/40">
 				<div class="pt-2 md:pt-0 hv-process-stat-card">
-					<dt class="text-[13px] text-muted"><?php esc_html_e( 'میانگین زمان ارسال', 'hashvich' ); ?></dt>
+					<dt class="text-[13px] text-muted"><?php echo esc_html( $st1_l ); ?></dt>
 					<dd class="hv-process-stat-num">
-						<span class="tabular-nums">۲۸</span>
-						<span class="text-[15px] font-medium text-muted"><?php esc_html_e( 'دقیقه', 'hashvich' ); ?></span>
+						<span class="tabular-nums"><?php echo esc_html( $st1_v ); ?></span>
+						<?php if ( ! empty( $st1_u ) ) : ?>
+							<span class="text-[15px] font-medium text-muted"><?php echo esc_html( $st1_u ); ?></span>
+						<?php endif; ?>
 					</dd>
 				</div>
 				<div class="pt-4 md:pt-0 hv-process-stat-card">
-					<dt class="text-[13px] text-muted"><?php esc_html_e( 'رضایت خریداران', 'hashvich' ); ?></dt>
+					<dt class="text-[13px] text-muted"><?php echo esc_html( $st2_l ); ?></dt>
 					<dd class="hv-process-stat-num" dir="ltr">
-						<span class="tabular-nums">۴.۸</span>
-						<span class="text-sun text-[18px]">★</span>
+						<span class="tabular-nums"><?php echo esc_html( $st2_v ); ?></span>
+						<?php if ( ! empty( $st2_u ) ) : ?>
+							<span class="text-sun text-[18px]"><?php echo esc_html( $st2_u ); ?></span>
+						<?php endif; ?>
 					</dd>
 				</div>
 				<div class="pt-4 md:pt-0 hv-process-stat-card">
-					<dt class="text-[13px] text-muted"><?php esc_html_e( 'سفارش در هفته', 'hashvich' ); ?></dt>
+					<dt class="text-[13px] text-muted"><?php echo esc_html( $st3_l ); ?></dt>
 					<dd class="hv-process-stat-num" dir="ltr">
-						<span class="tabular-nums">+۱٬۵۰۰</span>
+						<span class="tabular-nums"><?php echo esc_html( $st3_v ); ?></span>
+						<?php if ( ! empty( $st3_u ) ) : ?>
+							<span class="text-[15px] font-medium text-muted"><?php echo esc_html( $st3_u ); ?></span>
+						<?php endif; ?>
 					</dd>
 				</div>
 				<div class="pt-4 md:pt-0 hv-process-stat-card">
-					<dt class="text-[13px] text-muted"><?php esc_html_e( 'شعب فعال تهران', 'hashvich' ); ?></dt>
+					<dt class="text-[13px] text-muted"><?php echo esc_html( $st4_l ); ?></dt>
 					<dd class="hv-process-stat-num">
-						<span class="tabular-nums">۷</span>
-						<span class="text-[15px] font-medium text-muted"><?php esc_html_e( 'شعبه', 'hashvich' ); ?></span>
+						<span class="tabular-nums"><?php echo esc_html( $st4_v ); ?></span>
+						<?php if ( ! empty( $st4_u ) ) : ?>
+							<span class="text-[15px] font-medium text-muted"><?php echo esc_html( $st4_u ); ?></span>
+						<?php endif; ?>
 					</dd>
 				</div>
 			</dl>

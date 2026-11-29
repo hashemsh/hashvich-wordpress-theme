@@ -13,7 +13,8 @@ if ( ! WC()->cart || WC()->cart->is_empty() ) {
 
 $cart_subtotal   = WC()->cart->get_subtotal();
 $cart_total      = WC()->cart->total;
-$threshold       = 320000; // سقف ارسال رایگان به تومان
+$threshold       = (float) hashvich_get_option( 'free_shipping_threshold', 320000 ); // سقف ارسال رایگان به تومان از تنظیمات
+$flat_cost       = (float) hashvich_get_option( 'flat_shipping_cost', 35000 ); // تعرفه پیک موتوری
 $subtotal_val    = WC()->cart->subtotal;
 $percent         = min( 100, max( 0, ( $subtotal_val / $threshold ) * 100 ) );
 $remaining       = max( 0, $threshold - $subtotal_val );
@@ -180,14 +181,14 @@ $applied_coupons = WC()->cart->get_applied_coupons();
 
 					if ( 'pickup' === $delivery_type ) {
 						esc_html_e( 'تحویل حضوری (رایگان)', 'hashvich' );
-					} elseif ( $cart_subtotal_raw >= 320000 ) {
+					} elseif ( $cart_subtotal_raw >= $threshold ) {
 						esc_html_e( 'رایگان', 'hashvich' );
 					} else {
 						$shipping_cost = (float) WC()->cart->get_shipping_total();
 						if ( $shipping_cost > 0 ) {
 							echo hashvich_format_price( $shipping_cost );
 						} else {
-							echo hashvich_format_price( 35000 );
+							echo hashvich_format_price( $flat_cost );
 						}
 					}
 					?>
@@ -247,7 +248,7 @@ $applied_coupons = WC()->cart->get_applied_coupons();
 
 			<p class="text-center text-[13px] text-muted flex items-center justify-center gap-1.5">
 				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check text-leaf"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
-				<?php esc_html_e( 'ضمانت بازگشت وجه در صورت عدم رضایت یا تاخیر', 'hashvich' ); ?>
+				<?php echo esc_html( hashvich_get_option( 'checkout_guarantee_text', 'ضمانت بازگشت وجه در صورت عدم رضایت یا تاخیر' ) ); ?>
 			</p>
 		</div>
 	</div>

@@ -31,7 +31,7 @@ $email        = $current_user->exists() ? $current_user->user_email : '';
 					</span>
 					<span class="flex min-w-0 flex-1 flex-col">
 						<span class="text-[15px] font-medium"><?php esc_html_e( 'ارسال با پیک', 'hashvich' ); ?></span>
-						<span class="text-[13px] text-muted"><?php esc_html_e( '۲۵ تا ۳۵ دقیقه', 'hashvich' ); ?></span>
+						<span class="text-[13px] text-muted"><?php echo esc_html( hashvich_get_option( 'delivery_eta_text', '۲۵ تا ۳۵ دقیقه' ) ); ?></span>
 					</span>
 					<span class="hv-radio-indicator round flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors border-leaf bg-leaf text-white" aria-hidden="true">
 						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-3" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
@@ -46,7 +46,7 @@ $email        = $current_user->exists() ? $current_user->user_email : '';
 					</span>
 					<span class="flex min-w-0 flex-1 flex-col">
 						<span class="text-[15px] font-medium"><?php esc_html_e( 'تحویل حضوری در شعبه', 'hashvich' ); ?></span>
-						<span class="text-[13px] text-muted"><?php esc_html_e( 'آماده در ۱۲ تا ۱۸ دقیقه', 'hashvich' ); ?></span>
+						<span class="text-[13px] text-muted"><?php echo esc_html( hashvich_get_option( 'pickup_eta_text', 'آماده در ۱۲ تا ۱۸ دقیقه' ) ); ?></span>
 					</span>
 					<span class="hv-radio-indicator round flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors border-line-strong" aria-hidden="true"></span>
 				</label>
@@ -162,14 +162,29 @@ $email        = $current_user->exists() ? $current_user->user_email : '';
 						style="-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:none;"
 						name="hv_delivery_time"
 						id="hv_delivery_time">
-					<option value="asap"><?php esc_html_e( 'در اسرع وقت (۲۵ تا ۳۵ دقیقه)', 'hashvich' ); ?></option>
-					<option value="18:00"><?php esc_html_e( 'امروز ساعت ۱۸:۰۰', 'hashvich' ); ?></option>
-					<option value="18:30"><?php esc_html_e( 'امروز ساعت ۱۸:۳۰', 'hashvich' ); ?></option>
-					<option value="19:00"><?php esc_html_e( 'امروز ساعت ۱۹:۰۰', 'hashvich' ); ?></option>
-					<option value="19:30"><?php esc_html_e( 'امروز ساعت ۱۹:۳۰', 'hashvich' ); ?></option>
-					<option value="20:00"><?php esc_html_e( 'امروز ساعت ۲۰:۰۰', 'hashvich' ); ?></option>
-					<option value="20:30"><?php esc_html_e( 'امروز ساعت ۲۰:۳۰', 'hashvich' ); ?></option>
-					<option value="21:00"><?php esc_html_e( 'امروز ساعت ۲۱:۰۰', 'hashvich' ); ?></option>
+					<?php
+					$slots_raw = hashvich_get_option( 'delivery_time_slots', '' );
+					$lines     = ! empty( $slots_raw ) ? explode( "\n", str_replace( "\r", '', $slots_raw ) ) : array();
+
+					if ( ! empty( $lines ) ) {
+						foreach ( $lines as $line ) {
+							$line = trim( $line );
+							if ( empty( $line ) ) {
+								continue;
+							}
+							$parts = explode( '|', $line, 2 );
+							$val   = trim( $parts[0] );
+							$lbl   = isset( $parts[1] ) ? trim( $parts[1] ) : $val;
+							?>
+							<option value="<?php echo esc_attr( $val ); ?>"><?php echo esc_html( $lbl ); ?></option>
+							<?php
+						}
+					} else {
+						?>
+						<option value="asap"><?php esc_html_e( 'در اسرع وقت (۲۵ تا ۳۵ دقیقه)', 'hashvich' ); ?></option>
+						<?php
+					}
+					?>
 				</select>
 				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
 			</div>
@@ -223,28 +238,27 @@ $email        = $current_user->exists() ? $current_user->user_email : '';
 					<?php esc_html_e( 'انعام پیک (۱۰۰٪ مبلغ به راننده اختصاص می‌یابد)', 'hashvich' ); ?>
 				</legend>
 				<div class="grid gap-2.5 grid-cols-2 sm:grid-cols-4">
-					<label class="hv-tip-label relative flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border-[1.5px] bg-white transition-colors min-h-12 px-3 py-2 border-leaf bg-lime-soft" data-tip="0">
-						<input class="sr-only" type="radio" name="hv_tip" value="0" checked>
-						<span class="text-[14px] font-medium flex-1"><?php esc_html_e( 'بدون انعام', 'hashvich' ); ?></span>
-						<span class="hv-radio-indicator round flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors border-leaf bg-leaf text-white">
-							<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-						</span>
-					</label>
-					<label class="hv-tip-label relative flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border-[1.5px] bg-white transition-colors min-h-12 px-3 py-2 border-line-strong hover:border-muted" data-tip="20000">
-						<input class="sr-only" type="radio" name="hv_tip" value="20000">
-						<span class="text-[14px] font-medium flex-1">۲۰٬۰۰۰ تومان</span>
-						<span class="hv-radio-indicator round flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors border-line-strong"></span>
-					</label>
-					<label class="hv-tip-label relative flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border-[1.5px] bg-white transition-colors min-h-12 px-3 py-2 border-line-strong hover:border-muted" data-tip="30000">
-						<input class="sr-only" type="radio" name="hv_tip" value="30000">
-						<span class="text-[14px] font-medium flex-1">۳۰٬۰۰۰ تومان</span>
-						<span class="hv-radio-indicator round flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors border-line-strong"></span>
-					</label>
-					<label class="hv-tip-label relative flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border-[1.5px] bg-white transition-colors min-h-12 px-3 py-2 border-line-strong hover:border-muted" data-tip="50000">
-						<input class="sr-only" type="radio" name="hv_tip" value="50000">
-						<span class="text-[14px] font-medium flex-1">۵۰٬۰۰۰ تومان</span>
-						<span class="hv-radio-indicator round flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors border-line-strong"></span>
-					</label>
+					<?php
+					$tips_str = hashvich_get_option( 'courier_tips', '0,20000,30000,50000' );
+					$tip_vals = array_filter( array_map( 'trim', explode( ',', $tips_str ) ), 'strlen' );
+					if ( empty( $tip_vals ) ) {
+						$tip_vals = array( '0', '20000', '30000', '50000' );
+					}
+					foreach ( $tip_vals as $idx => $t_val ) :
+						$t_int    = (int) $t_val;
+						$is_first = ( 0 === $idx );
+						$label    = ( 0 === $t_int ) ? __( 'بدون انعام', 'hashvich' ) : hashvich_to_persian_num( number_format( $t_int ) ) . ' تومان';
+						?>
+						<label class="hv-tip-label relative flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border-[1.5px] bg-white transition-colors min-h-12 px-3 py-2 <?php echo $is_first ? 'border-leaf bg-lime-soft' : 'border-line-strong hover:border-muted'; ?>" data-tip="<?php echo esc_attr( $t_int ); ?>">
+							<input class="sr-only" type="radio" name="hv_tip" value="<?php echo esc_attr( $t_int ); ?>" <?php checked( $is_first ); ?>>
+							<span class="text-[14px] font-medium flex-1"><?php echo esc_html( $label ); ?></span>
+							<span class="hv-radio-indicator round flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors <?php echo $is_first ? 'border-leaf bg-leaf text-white' : 'border-line-strong'; ?>">
+								<?php if ( $is_first ) : ?>
+									<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+								<?php endif; ?>
+							</span>
+						</label>
+					<?php endforeach; ?>
 				</div>
 			</fieldset>
 		</div>

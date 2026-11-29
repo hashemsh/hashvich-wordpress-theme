@@ -16,6 +16,26 @@
 		<?php esc_html_e( 'رفتن به محتوا', 'hashvich' ); ?>
 	</a>
 
+	<?php
+	// نوار اعلان بالای سایت در صورت فعال بودن
+	$show_announcement = hashvich_get_option( 'site_announcement_enabled', false );
+	$announcement_text = hashvich_get_option( 'site_announcement_text', '' );
+	$announcement_link = hashvich_get_option( 'site_announcement_link', '' );
+
+	if ( $show_announcement && ! empty( $announcement_text ) ) :
+		?>
+		<div class="bg-sun text-ink py-2 px-4 text-center text-[13.5px] font-medium z-50">
+			<?php if ( ! empty( $announcement_link ) ) : ?>
+				<a href="<?php echo esc_url( $announcement_link ); ?>" class="hover:underline inline-flex items-center gap-1.5 justify-center">
+					<span><?php echo esc_html( $announcement_text ); ?></span>
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left rotate-180 size-3.5"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+				</a>
+			<?php else : ?>
+				<span><?php echo esc_html( $announcement_text ); ?></span>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
+
 	<!-- هدر اصلی و چسبان سایت -->
 	<header class="site-header on-dark sticky top-0 z-40 bg-forest transition-shadow duration-[var(--duration-base)]">
 		<div class="container-page flex h-[84px] items-center justify-between gap-6">
@@ -71,7 +91,7 @@
 				$orders_url = function_exists( 'wc_get_account_endpoint_url' ) ? wc_get_account_endpoint_url( 'orders' ) : home_url( '/orders/' );
 				?>
 				<a class="round relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-[var(--duration-fast)] ease-[var(--ease-out)] prs:translate-y-px prs:scale-[0.98] on-dark border-[1.5px] border-white/85 text-white hov:bg-white hov:text-forest prs:bg-white/85 prs:text-forest h-10 px-6 text-[14px] max-sm:hidden" href="<?php echo esc_url( $orders_url ); ?>">
-					<span><?php esc_html_e( 'سفارش‌های من', 'hashvich' ); ?></span>
+					<span><?php echo esc_html( hashvich_get_option( 'header_orders_btn_text', 'سفارش‌های من' ) ); ?></span>
 				</a>
 
 				<!-- دکمه همبرگری موبایل -->

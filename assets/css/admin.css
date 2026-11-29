@@ -1,0 +1,462 @@
+/**
+ * استایل‌های اختصاصی پنل مدیریت تنظیمات قالب هاشویچ
+ *
+ * @package Hashvich
+ */
+
+:root {
+	--hv-forest: #104a2f;
+	--hv-forest-hover: #0a3420;
+	--hv-forest-light: #e8f5e9;
+	--hv-sun: #f7c32e;
+	--hv-sun-hover: #e0ae21;
+	--hv-tomato: #e53e3e;
+	--hv-gray-50: #f8fafc;
+	--hv-gray-100: #f1f5f9;
+	--hv-gray-200: #e2e8f0;
+	--hv-gray-300: #cbd5e1;
+	--hv-gray-600: #475569;
+	--hv-gray-700: #334155;
+	--hv-gray-900: #0f172a;
+	--hv-radius: 12px;
+	--hv-radius-sm: 8px;
+}
+
+.hv-admin-wrap {
+	max-width: 1200px;
+	margin: 24px auto 60px 20px;
+	font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: var(--hv-gray-900);
+	direction: rtl;
+}
+
+/* هدر صفحه پنل تنظیمات */
+.hv-admin-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: linear-gradient(135deg, #104a2f 0%, #17603c 100%);
+	color: #ffffff;
+	padding: 24px 32px;
+	border-radius: var(--hv-radius);
+	box-shadow: 0 10px 25px -5px rgba(16, 74, 47, 0.25);
+	margin-bottom: 24px;
+}
+
+.hv-admin-brand {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.hv-admin-brand svg {
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+}
+
+.hv-admin-title h1 {
+	margin: 0;
+	color: #ffffff;
+	font-size: 24px;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.hv-admin-title p {
+	margin: 6px 0 0;
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 13px;
+}
+
+.hv-admin-header-actions {
+	display: flex;
+	gap: 12px;
+}
+
+/* ساختار کلی زبانه و محتوا */
+.hv-admin-body {
+	display: grid;
+	grid-template-columns: 260px 1fr;
+	gap: 24px;
+	align-items: start;
+}
+
+@media (max-width: 900px) {
+	.hv-admin-body {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* سایدبار زبانه‌ها */
+.hv-tabs-nav {
+	background: #ffffff;
+	border-radius: var(--hv-radius);
+	padding: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	border: 1px solid var(--hv-gray-200);
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.hv-tab-link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	border-radius: var(--hv-radius-sm);
+	color: var(--hv-gray-700);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 600;
+	transition: all 0.2s ease;
+	border: none;
+	background: transparent;
+	width: 100%;
+	text-align: right;
+	cursor: pointer;
+}
+
+.hv-tab-link:hover {
+	background: var(--hv-gray-100);
+	color: var(--hv-forest);
+}
+
+.hv-tab-link.active {
+	background: var(--hv-forest);
+	color: #ffffff;
+	box-shadow: 0 4px 12px rgba(16, 74, 47, 0.2);
+}
+
+.hv-tab-icon {
+	font-size: 18px;
+	line-height: 1;
+}
+
+/* پنل‌های محتوا */
+.hv-tab-pane {
+	display: none;
+	animation: hvFadeIn 0.25s ease forwards;
+}
+
+.hv-tab-pane.active {
+	display: block;
+}
+
+@keyframes hvFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* کارت‌های تنظیمات */
+.hv-card {
+	background: #ffffff;
+	border-radius: var(--hv-radius);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	border: 1px solid var(--hv-gray-200);
+	padding: 24px 28px;
+	margin-bottom: 24px;
+}
+
+.hv-card-title {
+	margin: 0 0 8px;
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--hv-gray-900);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.hv-card-desc {
+	margin: 0 0 20px;
+	font-size: 13px;
+	color: var(--hv-gray-600);
+	line-height: 1.6;
+}
+
+/* گرید و فیلدهای ورودی */
+.hv-form-row {
+	margin-bottom: 20px;
+}
+
+.hv-form-row:last-child {
+	margin-bottom: 0;
+}
+
+.hv-grid-2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+.hv-grid-3 {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 16px;
+}
+
+.hv-grid-4 {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 14px;
+}
+
+@media (max-width: 768px) {
+	.hv-grid-2,
+	.hv-grid-3,
+	.hv-grid-4 {
+		grid-template-columns: 1fr;
+	}
+}
+
+.hv-label {
+	display: block;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--hv-gray-700);
+	margin-bottom: 6px;
+}
+
+.hv-desc {
+	display: block;
+	font-size: 12px;
+	color: var(--hv-gray-600);
+	margin-top: 5px;
+	line-height: 1.5;
+}
+
+.hv-input,
+.hv-select,
+.hv-textarea {
+	width: 100%;
+	padding: 10px 14px;
+	border: 1.5px solid var(--hv-gray-300);
+	border-radius: var(--hv-radius-sm);
+	font-size: 14px;
+	color: var(--hv-gray-900);
+	background: #ffffff;
+	transition: all 0.15s ease;
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.hv-input:focus,
+.hv-select:focus,
+.hv-textarea:focus {
+	outline: none;
+	border-color: var(--hv-forest);
+	box-shadow: 0 0 0 3px rgba(16, 74, 47, 0.15);
+}
+
+.hv-textarea {
+	min-height: 90px;
+	resize: vertical;
+}
+
+/* سوئیچ‌های روشن/خاموش مدرن */
+.hv-switch-wrap {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 16px;
+	background: var(--hv-gray-50);
+	border-radius: var(--hv-radius-sm);
+	border: 1px solid var(--hv-gray-200);
+}
+
+.hv-switch {
+	position: relative;
+	display: inline-block;
+	width: 48px;
+	height: 26px;
+	flex-shrink: 0;
+}
+
+.hv-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.hv-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: var(--hv-gray-300);
+	transition: 0.25s;
+	border-radius: 26px;
+}
+
+.hv-slider:before {
+	position: absolute;
+	content: "";
+	height: 20px;
+	width: 20px;
+	left: 3px;
+	bottom: 3px;
+	background-color: white;
+	transition: 0.25s;
+	border-radius: 50%;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hv-switch input:checked + .hv-slider {
+	background-color: var(--hv-forest);
+}
+
+.hv-switch input:checked + .hv-slider:before {
+	transform: translateX(22px);
+}
+
+.hv-switch-info strong {
+	display: block;
+	font-size: 14px;
+	color: var(--hv-gray-900);
+}
+
+.hv-switch-info span {
+	font-size: 12px;
+	color: var(--hv-gray-600);
+}
+
+/* لیست بخش‌های صفحه اصلی با قابلیت جابجایی */
+.hv-order-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.hv-order-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 18px;
+	background: var(--hv-gray-50);
+	border: 1.5px solid var(--hv-gray-200);
+	border-radius: var(--hv-radius-sm);
+	transition: background 0.15s ease;
+}
+
+.hv-order-item:hover {
+	background: #ffffff;
+	border-color: var(--hv-forest);
+}
+
+.hv-order-item-title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.hv-order-index {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	background: var(--hv-forest);
+	color: #ffffff;
+	border-radius: 50%;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.hv-order-actions {
+	display: flex;
+	gap: 6px;
+}
+
+.hv-btn-move {
+	background: #ffffff;
+	border: 1px solid var(--hv-gray-300);
+	color: var(--hv-gray-700);
+	border-radius: 6px;
+	padding: 5px 10px;
+	cursor: pointer;
+	font-size: 13px;
+	transition: all 0.15s ease;
+}
+
+.hv-btn-move:hover {
+	background: var(--hv-forest-light);
+	color: var(--hv-forest);
+	border-color: var(--hv-forest);
+}
+
+/* دکمه‌های اقدام */
+.hv-btn-primary {
+	background: var(--hv-forest);
+	color: #ffffff;
+	border: none;
+	border-radius: var(--hv-radius-sm);
+	padding: 11px 24px;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	box-shadow: 0 4px 10px rgba(16, 74, 47, 0.2);
+}
+
+.hv-btn-primary:hover {
+	background: var(--hv-forest-hover);
+	transform: translateY(-1px);
+	box-shadow: 0 6px 14px rgba(16, 74, 47, 0.3);
+}
+
+.hv-btn-secondary {
+	background: #ffffff;
+	color: var(--hv-gray-700);
+	border: 1px solid var(--hv-gray-300);
+	border-radius: var(--hv-radius-sm);
+	padding: 9px 18px;
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.hv-btn-secondary:hover {
+	background: var(--hv-gray-50);
+	border-color: var(--hv-gray-600);
+}
+
+.hv-save-bar {
+	position: sticky;
+	bottom: 20px;
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--hv-gray-200);
+	border-radius: var(--hv-radius);
+	padding: 14px 20px;
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 24px;
+	z-index: 100;
+}
+
+.hv-save-status {
+	font-size: 13px;
+	color: var(--hv-gray-600);
+}

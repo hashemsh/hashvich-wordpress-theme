@@ -12,6 +12,10 @@ define( 'HASHVICH_VERSION', '1.0.0' );
 // بارگذاری واکر منوی ناوبری اختصاصی
 require_once get_template_directory() . '/inc/nav-walker.php';
 
+// بارگذاری توابع کمکی و پنل جامع تنظیمات قالب هاشویچ
+require_once get_template_directory() . '/inc/settings-helper.php';
+require_once get_template_directory() . '/inc/admin-settings.php';
+
 /**
  * پیکربندی قابلیت‌های قالب
  */
@@ -157,7 +161,7 @@ add_action(
 					'cartUrl'           => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' ),
 					'checkoutUrl'       => function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/checkout/' ),
 					'currencySymbol'    => function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : 'تومان',
-					'freeShippingLimit' => 320000,
+					'freeShippingLimit' => (int) hashvich_get_option( 'free_shipping_threshold', 320000 ),
 					'i18n'              => array(
 						'itemRemoved'   => __( 'آیتم با موفقیت از سبد حذف شد', 'hashvich' ),
 						'cartUpdated'   => __( 'سبد خرید به‌روزرسانی شد', 'hashvich' ),
@@ -932,8 +936,9 @@ function hashvich_custom_package_rates( $rates, $package ) {
 		return $rates;
 	}
 
-	$subtotal = function_exists( 'WC' ) && WC()->cart ? (float) WC()->cart->get_subtotal() : 0;
-	if ( $subtotal >= 320000 ) {
+	$subtotal  = function_exists( 'WC' ) && WC()->cart ? (float) WC()->cart->get_subtotal() : 0;
+	$threshold = (float) hashvich_get_option( 'free_shipping_threshold', 320000 );
+	if ( $subtotal >= $threshold ) {
 		$free_rates = array();
 		foreach ( $rates as $rate_id => $rate ) {
 			if ( 'free_shipping' === $rate->method_id ) {

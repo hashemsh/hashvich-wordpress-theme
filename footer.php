@@ -25,14 +25,24 @@ defined( 'ABSPATH' ) || exit;
 				</span>
 				<p class="max-w-[340px] text-[15px] leading-relaxed text-on-forest-muted">
 					<?php
-					$desc = get_bloginfo( 'description' );
-					echo esc_html( ! empty( $desc ) ? $desc : 'غذای سریع تازه در تهران؛ داغ در حدود ۳۰ دقیقه به دستتان می‌رسد یا آماده تحویل حضوری است.' );
+					$footer_about = hashvich_get_option( 'footer_about_text', '' );
+					if ( ! empty( $footer_about ) ) {
+						echo esc_html( $footer_about );
+					} else {
+						$desc = get_bloginfo( 'description' );
+						echo esc_html( ! empty( $desc ) ? $desc : 'غذای سریع تازه در تهران؛ داغ در حدود ۳۰ دقیقه به دستتان می‌رسد یا آماده تحویل حضوری است.' );
+					}
 					?>
 				</p>
 				<div class="text-[14px] text-on-forest-muted flex flex-col gap-1">
-					<p><?php esc_html_e( 'تهران، خیابان ولیعصر، نبش کوچه بهار، پلاک ۲۱۸', 'hashvich' ); ?></p>
-					<p><a href="tel:+982188774521" class="inline-flex min-h-8 items-center hover:text-white transition-colors tabular-nums" dir="ltr">۰۲۱ ۸۸۷۷ ۴۵۲۱</a></p>
-					<p><a href="mailto:salam@hashvich.ir" class="inline-flex min-h-8 items-center hover:text-white transition-colors">salam@hashvich.ir</a></p>
+					<p><?php echo esc_html( hashvich_get_option( 'restaurant_address', 'تهران، خیابان ولیعصر، نبش کوچه بهار، پلاک ۲۱۸' ) ); ?></p>
+					<?php
+					$phone_raw  = hashvich_get_option( 'phone_number', '02188774521' );
+					$phone_disp = hashvich_get_option( 'phone_display', '۰۲۱ ۸۸۷۷ ۴۵۲۱' );
+					$email_val  = hashvich_get_option( 'contact_email', 'salam@hashvich.ir' );
+					?>
+					<p><a href="tel:<?php echo esc_attr( $phone_raw ); ?>" class="inline-flex min-h-8 items-center hover:text-white transition-colors tabular-nums" dir="ltr"><?php echo esc_html( $phone_disp ); ?></a></p>
+					<p><a href="mailto:<?php echo esc_attr( $email_val ); ?>" class="inline-flex min-h-8 items-center hover:text-white transition-colors"><?php echo esc_html( $email_val ); ?></a></p>
 				</div>
 			</div>
 
@@ -88,8 +98,8 @@ defined( 'ABSPATH' ) || exit;
 
 			<!-- ستون ۴ (کناری چپ - عریض): فرم عضویت خبرنامه -->
 			<div class="flex flex-col gap-3">
-				<h2 class="text-[16px] font-semibold text-sun"><?php esc_html_e( 'تخفیف‌ها در ایمیل شما', 'hashvich' ); ?></h2>
-				<p class="text-[14px] leading-relaxed text-on-forest-muted"><?php esc_html_e( 'هفته‌ای یک ایمیل با غذاهای جدید و بهترین کدها. هر وقت خواستید لغو کنید.', 'hashvich' ); ?></p>
+				<h2 class="text-[16px] font-semibold text-sun"><?php echo esc_html( hashvich_get_option( 'footer_newsletter_title', 'تخفیف‌ها در ایمیل شما' ) ); ?></h2>
+				<p class="text-[14px] leading-relaxed text-on-forest-muted"><?php echo esc_html( hashvich_get_option( 'footer_newsletter_desc', 'هفته‌ای یک ایمیل با غذاهای جدید و بهترین کدها. هر وقت خواستید لغو کنید.' ) ); ?></p>
 				<form method="post" action="" class="mt-1" onsubmit="event.preventDefault(); alert('ایمیل شما با موفقیت ثبت شد!');">
 					<div class="flex items-center gap-2 w-full">
 						<label for="footer-email-input" class="sr-only"><?php esc_html_e( 'ایمیل', 'hashvich' ); ?></label>
@@ -106,8 +116,8 @@ defined( 'ABSPATH' ) || exit;
 		<!-- نوار کپی‌رایت و امضای توسعه‌دهنده -->
 		<div class="container-page flex flex-col gap-4 border-t border-white/10 py-6 text-[13px] text-on-forest-muted sm:flex-row sm:items-center sm:justify-between">
 			<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-				<p>© <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'تمامی حقوق محفوظ است.', 'hashvich' ); ?></p>
-				<p><?php esc_html_e( 'دوشنبه تا پنج‌شنبه ۱۱:۰۰ تا ۲۳:۰۰', 'hashvich' ); ?></p>
+				<p>© <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php echo esc_html( hashvich_get_option( 'footer_copyright', 'تمامی حقوق محفوظ است.' ) ); ?></p>
+				<p><?php echo esc_html( hashvich_get_option( 'working_hours', 'دوشنبه تا پنج‌شنبه ۱۱:۰۰ تا ۲۳:۰۰' ) ); ?></p>
 			</div>
 
 			<!-- امضای رسمی توسعه‌دهنده -->
