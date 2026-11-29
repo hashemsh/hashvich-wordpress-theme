@@ -21,11 +21,10 @@ $menu_url    = home_url( '/menu/' );
 					<div class="absolute inset-y-0 left-0 -z-10 w-[56%] bg-sun [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]"></div>
 					<div class="relative z-10 flex max-w-[52%] flex-col">
 
-						<!-- عدد تخفیف با رقم انگلیسی، قبل از متن -->
-						<div class="mb-2 flex items-baseline gap-1 leading-none text-[#5b1d10]">
-							<span class="text-[13px] font-semibold">تا</span>
-							<span class="text-[52px] font-black tracking-tight leading-none" style="font-variant-numeric:tabular-nums">40</span>
-							<span class="text-[24px] font-extrabold">%</span>
+						<!-- عدد تخفیف با رقم انگلیسی، بیرون از تصویر و بالای متن -->
+						<div class="hv-offer-badge hv-offer-badge--amber">
+							<span class="hv-offer-label">تا</span>
+							<span class="hv-offer-num" dir="ltr">40<span class="hv-offer-pct">%</span></span>
 						</div>
 
 						<p class="text-[15px] font-medium leading-normal text-[#5b1d10]/75">غذاهایی که نمی‌شود رد کرد</p>
@@ -51,11 +50,10 @@ $menu_url    = home_url( '/menu/' );
 					</svg>
 					<div class="relative z-10 flex max-w-[52%] flex-col">
 
-						<!-- عدد تخفیف با رقم انگلیسی، قبل از متن -->
-						<div class="mb-2 flex items-baseline gap-1 leading-none text-sun">
-							<span class="text-[13px] font-semibold">تا</span>
-							<span class="text-[52px] font-black tracking-tight leading-none" style="font-variant-numeric:tabular-nums">50</span>
-							<span class="text-[24px] font-extrabold">%</span>
+						<!-- عدد تخفیف با رقم انگلیسی، بیرون از تصویر و بالای متن -->
+						<div class="hv-offer-badge hv-offer-badge--forest">
+							<span class="hv-offer-label">تا</span>
+							<span class="hv-offer-num" dir="ltr">50<span class="hv-offer-pct">%</span></span>
 						</div>
 
 						<p class="text-[15px] font-semibold text-sun/80">فوق خوشمزه</p>
@@ -69,7 +67,7 @@ $menu_url    = home_url( '/menu/' );
 					</div>
 
 					<!-- پیتزا با چرخش آرام -->
-					<img alt="پیتزا پپرونی با زیتون و هالوپینو" class="select-none object-contain absolute -left-[12%] -bottom-[18%] w-[62%] max-w-[330px] drop-shadow-[var(--shadow-food)] motion-safe:animate-spin-slow" draggable="false" loading="lazy" decoding="async" src="<?php echo esc_url( $img_dir_uri . 'photos/pizza-pepperoni.webp' ); ?>" style="animation-duration:20s;">
+					<img alt="پیتزا پپرونی با زیتون و هالوپینو" class="hv-pizza-spin select-none object-contain absolute -left-[12%] -bottom-[18%] w-[62%] max-w-[330px] drop-shadow-[var(--shadow-food)]" draggable="false" loading="lazy" decoding="async" src="<?php echo esc_url( $img_dir_uri . 'photos/pizza-pepperoni.webp' ); ?>">
 				</article>
 			</div>
 		</div>
@@ -96,11 +94,8 @@ $menu_url    = home_url( '/menu/' );
 							<path fill="#ffffff" d="M50 2l6 7 9-4 3 9 10-1-1 10 9 3-4 9 7 6-7 6 4 9-9 3 1 10-10-1-3 9-9-4-6 7-6-7-9 4-3-9-10 1 1-10-9-3 4-9-7-6 7-6-4-9 9-3-1-10 10 1 3-9 9 4z"></path>
 						</svg>
 						<div class="relative z-10 flex flex-col items-center justify-center text-center leading-none text-tomato-ink">
-							<span class="text-[12px] font-semibold mb-0.5">تا</span>
-							<span class="flex items-baseline justify-center gap-0.5">
-								<span class="text-[32px] font-black leading-none" style="font-variant-numeric:tabular-nums">30</span>
-								<span class="text-[16px] font-bold">%</span>
-							</span>
+							<span class="text-[13px] font-semibold mb-0.5">تا</span>
+							<span class="hv-offer-star-num" dir="ltr">30<span class="hv-offer-star-pct">%</span></span>
 						</div>
 					</div>
 

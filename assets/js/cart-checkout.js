@@ -640,7 +640,16 @@
 	});
 
 	// تبدیل خطاهای سمت سرور ووکامرس (AJAX) به خطاهای درون فیلدی
+	let lastErrorHandledAt = 0;
+	let lastErrorHtml = '';
 	function handleServerCheckoutErrors(errorHtml) {
+		const now = Date.now();
+		if (errorHtml && errorHtml === lastErrorHtml && (now - lastErrorHandledAt) < 500) {
+			return;
+		}
+		lastErrorHandledAt = now;
+		lastErrorHtml = errorHtml || '';
+
 		// حذف کامل باکس سنتی خطای ووکامرس
 		$('.woocommerce-NoticeGroup-checkout, .woocommerce-error').remove();
 
@@ -672,12 +681,17 @@
 				showFieldError($f, 'لطفاً نام خود را وارد نمایید.');
 				if (!$firstError) $firstError = $f;
 				matched = true;
+			} else if (text.includes('ایمیل') || text.includes('رایانامه')) {
+				const $f = $('#billing_email');
+				showFieldError($f, 'ایمیل وارد شده معتبر نیست.');
+				if (!$firstError) $firstError = $f;
+				matched = true;
 			} else if (text.includes('تلفن') || text.includes('موبایل') || text.includes('شماره')) {
 				const $f = $('#billing_phone');
 				showFieldError($f, 'شماره موبایل الزامی و باید معتبر باشد.');
 				if (!$firstError) $firstError = $f;
 				matched = true;
-			} else if (text.includes('خیابان') || text.includes('نشانی') || text.includes('آدرس')) {
+			} else if (text.includes('خیابان') || text.includes('نشانی') || (text.includes('آدرس') && !text.includes('ایمیل'))) {
 				const $f = $('#billing_address_1');
 				showFieldError($f, 'نشانی کامل جهت ارسال سفارش الزامی است.');
 				if (!$firstError) $firstError = $f;
@@ -685,11 +699,6 @@
 			} else if (text.includes('شهر')) {
 				const $f = $('#billing_city');
 				showFieldError($f, 'نام شهر تحویل الزامی است.');
-				if (!$firstError) $firstError = $f;
-				matched = true;
-			} else if (text.includes('ایمیل') || text.includes('رایانامه')) {
-				const $f = $('#billing_email');
-				showFieldError($f, 'ایمیل وارد شده معتبر نیست.');
 				if (!$firstError) $firstError = $f;
 				matched = true;
 			} else if (text.includes('کد پستی') || text.includes('کدپستی')) {

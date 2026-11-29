@@ -625,6 +625,11 @@ add_filter(
 			$fields['billing']['billing_state']['default']  = '';
 		}
 
+		// ایمیل: در فرم سفارشی هاشویچ اختیاری است
+		if ( isset( $fields['billing']['billing_email'] ) ) {
+			$fields['billing']['billing_email']['required'] = false;
+		}
+
 		// آدرس ۲ و شرکت: غیراجباری
 		if ( isset( $fields['billing']['billing_address_2'] ) ) {
 			$fields['billing']['billing_address_2']['required'] = false;
@@ -683,7 +688,7 @@ add_action(
 		$delivery_type = isset( $_POST['hv_delivery_type'] ) ? sanitize_text_field( wp_unslash( $_POST['hv_delivery_type'] ) ) : 'delivery';
 		if ( 'delivery' === $delivery_type ) {
 			$address = isset( $_POST['billing_address_1'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_address_1'] ) ) : '';
-			if ( strlen( trim( $address ) ) < 5 ) {
+			if ( mb_strlen( trim( $address ), 'UTF-8' ) < 5 ) {
 				wc_add_notice( __( 'لطفاً نشانی کامل شامل خیابان، کوچه و پلاک را وارد کنید.', 'hashvich' ), 'error' );
 			}
 		}

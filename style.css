@@ -356,6 +356,10 @@ select::-ms-expand {
 	display: none !important;
 }
 
+.left-3\.5 {
+	left: 0.875rem !important;
+}
+
 /* حذف ضربدر پیش‌فرض مرورگرهای بر پایه کرومیوم و وب‌کیت در باکس جستجو */
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration,
@@ -383,29 +387,74 @@ form.register {
 	box-shadow: none !important;
 }
 
-/*
-Additional fix to completely hide native <select> arrows in Chrome RTL.
-This adds a wrapper to clip the native arrow and ensures custom chevron remains on the left.
-*/
-.select-wrapper {
-    position: relative;
-    overflow: hidden;
+/* ==========================================================
+ * استایل بج‌های تخفیف و چرخش پیتزا در بخش پیشنهادهای صفحه اصلی
+ * ========================================================== */
+.hv-offer-badge {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.25rem;
+	line-height: 1;
+	margin-bottom: 0.65rem;
+	padding: 0.35rem 0.75rem;
+	border-radius: 9999px;
+	width: fit-content;
 }
-.select-wrapper select {
-    color: transparent; /* hide native text and arrow */
-    direction: rtl; /* keep RTL layout */
-    text-align: right;
+
+.hv-offer-badge--amber {
+	background-color: rgba(91, 29, 16, 0.08);
+	color: #5b1d10;
 }
-.select-wrapper select option {
-    color: initial;
+
+.hv-offer-badge--forest {
+	background-color: rgba(247, 195, 46, 0.14);
+	color: var(--color-sun, #f7c32e);
+	border: 1px solid rgba(247, 195, 46, 0.28);
 }
-/* Ensure any remaining native UI parts are hidden */
-select::-webkit-inner-spin-button,
-select::-webkit-outer-spin-button,
-select::-webkit-search-cancel-button,
-select::-webkit-search-decoration,
-select::-webkit-search-results-button,
-select::-webkit-search-results-decoration,
-select::-webkit-calendar-picker-indicator {
-    display: none !important;
+
+.hv-offer-label {
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+.hv-offer-num {
+	font-size: 2.75rem;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+	font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.hv-offer-pct {
+	font-size: 1.35rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.hv-offer-star-num {
+	font-size: 2rem;
+	font-weight: 900;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.hv-offer-star-pct {
+	font-size: 1rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+@keyframes hvPizzaSpin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.hv-pizza-spin {
+	animation: hvPizzaSpin 24s linear infinite;
+	will-change: transform;
 }
